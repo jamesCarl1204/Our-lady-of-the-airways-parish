@@ -424,3 +424,19 @@
 .quickTile { color: var(--navy-900); background: var(--ivory-100); border-color: var(--line); box-shadow: none; }
 .quickTile i { color: var(--gold-700); background: var(--accent-soft); }
 .quickTile:hover { background: var(--ivory-200); transform: none; }
+
+.stat, .panel {
+  background: linear-gradient(180deg, #17151f 0%, #131119 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.stat { padding: 0.9rem 1rem; }
+.statIcon {
+  width: 2.5rem; height: 2.5rem; font-size: 1.05rem;
+  color: #d8b4fe;
+  background: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.15);
+}
+.stat b { font-size: 1.6rem; }
+.table th { background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.panelHead h2 { font-size: 1.15rem; }

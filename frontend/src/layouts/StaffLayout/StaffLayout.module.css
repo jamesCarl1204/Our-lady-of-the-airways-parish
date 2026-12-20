@@ -436,3 +436,29 @@
     background: #fff;
   }
 }
+
+/* ===== Premium look (matches the reference dashboard) ===== */
+.shell {
+  background:
+    radial-gradient(50rem 26rem at 88% -10%, rgba(139, 77, 240, 0.14), transparent 70%),
+    #0b0a0f;
+}
+.side { background: #100e16; border-right: 1px solid rgba(255, 255, 255, 0.07); }
+
+/* profile card goes to the top, then the menu */
+.brand { order: 0; padding-bottom: 0; border-bottom: 0; }
+.user  { order: 1; padding: 0.7rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 1rem; }
+.nav   { order: 2; gap: 0.35rem; }
+
+.logo {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(217, 70, 239, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+.link { padding: 0.72rem 1rem; border-radius: 0.8rem; }
+.active,
+.active:hover {
+  background: linear-gradient(90deg, #6d28d9 0%, #9333ea 55%, #a855f7 100%);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.top { background: rgba(11, 10, 15, 0.85); }
