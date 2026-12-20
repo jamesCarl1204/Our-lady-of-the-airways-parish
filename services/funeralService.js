@@ -7,7 +7,7 @@ import { storeFile, removeStored } from './fileStorage.js';
 import { insertFile } from '../models/certificateModel.js';
 import * as M from '../models/funeralModel.js';
 import { notify, flush } from './funeralNotify.js';
-import { FINAL, MORTUARY_RATE, MORTUARY_MAX_NIGHTS, SACRAMENT_KEYS, payStatusOf } from '../utils/funeral.js';
+import { FINAL, MORTUARY_MAX_NIGHTS, SACRAMENT_KEYS, payStatusOf } from '../utils/funeral.js';
 import { getFees } from './settingService.js';
 
 // ---------- public: parse the two forms ----------

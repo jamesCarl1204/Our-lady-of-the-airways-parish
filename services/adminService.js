@@ -293,4 +293,3 @@ export async function resendEmail(id, actor, ip) {
   return { email };
 }
 
-export { getAll as _settingsCache };

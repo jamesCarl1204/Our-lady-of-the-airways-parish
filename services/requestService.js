@@ -3,8 +3,16 @@ import { REF_CODES } from '../utils/reference.js';
 import { createCertificateRequest } from '../models/requestModel.js';
 import { getFees } from './settingService.js';
 import { localToday } from '../utils/validate.js';
+import {
+  ValidationError,
+  text,
+  upper,
+  PHONE,
+  EMAIL,
+  validDate,
+  sniff
+} from '../utils/validate.js';
 
-export class ValidationError extends Error {}
 const bad = (message) => { throw new ValidationError(message); };
 
 // TODO: keep fees in sync with src/data/certificates.js (the server decides the fee, never the client).
@@ -18,22 +26,6 @@ const BAPTISMAL_PURPOSES = [
 ];
 const FORMAT_METHODS = { hardcopy: ['pickup', 'gcash'], digital: ['gcash'] };
 const CONSENT_VERSION = 'v1';
-
-// ---- helpers ----
-const text = (v, max = 255) => String(v ?? '').trim().slice(0, max);
-const upper = (v) => text(v).toUpperCase();
-const PHONE = /^(09\d{9}|639\d{9})$/;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const validDate = (d) => DATE.test(d) && !Number.isNaN(new Date(d).getTime());
-
-// Decide the file type from its first bytes, not from what the browser claims.
-function sniff(buf) {
-  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return { mime: 'image/jpeg', ext: 'jpg' };
-  if (buf.length > 4 && buf.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))) return { mime: 'image/png', ext: 'png' };
-  if (buf.length > 4 && buf.subarray(0, 4).toString('latin1') === '%PDF') return { mime: 'application/pdf', ext: 'pdf' };
-  return null;
-}
 
 // ---- per-type rules: each returns the "person" part or throws ValidationError ----
 function parseBaptismal(b, fees) {

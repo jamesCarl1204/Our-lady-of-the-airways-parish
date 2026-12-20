@@ -221,3 +221,218 @@
   color: var(--navy-900);
   background: var(--gold-400);
 }
+
+/* Dark violet portal theme.
+   .shell wraps the staff, priest and admin layouts, so the tokens below re-map
+   the parish palette for the portals only. The public site is not affected.
+   navy-* = text (now light), ivory-* = surfaces (now dark), gold-* = accent (now violet). */
+.shell {
+  --navy-950: #0b0a10;
+  --navy-900: #f3f1fb;
+  --navy-800: #e4e0f4;
+  --navy-700: #cbc5e6;
+  --navy-600: #a9a2cb;
+  --navy-500: #8d86b0;
+
+  --ivory-50: #0b0a10;
+  --ivory-100: #15131e;
+  --ivory-200: #231f33;
+  --ivory-300: #302b45;
+
+  --gold-300: #ddd0ff;
+  --gold-400: #a971f7;
+  --gold-500: #9455ee;
+  --gold-600: #7c3aed;
+  --gold-700: #c3a6ff;
+  --gold-800: #dccdff;
+
+  --surface: #14121d;
+  --field: #0f0d16;
+  --line: rgba(255, 255, 255, 0.08);
+  --accent: #8b4df0;
+  --accent-soft: rgba(139, 77, 240, 0.16);
+  --ok-fg: #86efac;   --ok-bg: rgba(74, 222, 128, 0.14);
+  --bad-fg: #fca5a5;  --bad-bg: rgba(248, 113, 113, 0.14);
+  --warn-fg: #fcd34d; --warn-bg: rgba(251, 191, 36, 0.14);
+  --info-fg: #93c5fd; --info-bg: rgba(96, 165, 250, 0.14);
+  --font-serif: var(--font-sans);
+
+  min-height: 100vh;
+  display: flex;
+  color: var(--navy-900);
+  color-scheme: dark;
+  background:
+    radial-gradient(50rem 26rem at 88% -10%, rgba(139, 77, 240, 0.16), transparent 70%),
+    var(--ivory-50);
+}
+
+.shell h1,
+.shell h2,
+.shell h3,
+.shell h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.shell :global(.eyebrow) { display: none; }
+.shell ::selection { background: rgba(168, 85, 247, 0.4); color: #fff; }
+.shell :focus-visible { outline: 2px solid #a855f7; outline-offset: 2px; }
+.shell * { scrollbar-color: #3a3452 transparent; }
+
+/* ---------- sidebar ---------- */
+.side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  width: 16rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  color: var(--navy-700);
+  background: #0f0d16;
+  border-right: 1px solid var(--line);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+.side.open { transform: none; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border-radius: 0.8rem;
+  box-shadow: 0 8px 10px -8px rgba(168, 85, 247, 0.8);
+}
+.brand strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--navy-900);
+}
+.brand small {
+  font-size: 0.72rem;
+  color: var(--navy-600);
+}
+
+.nav { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.875rem;
+  border-radius: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--navy-600);
+  transition: background 0.2s, color 0.2s;
+}
+.link i { width: 1.1rem; text-align: center; color: var(--navy-500); }
+.link:hover { background: rgba(255, 255, 255, 0.05); color: var(--navy-900); }
+.active,
+.active:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 8px 10px -10px rgba(168, 85, 247, 0.85);
+}
+.active i { color: #fff; }
+
+.count {
+  margin-left: auto;
+  min-width: 1.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+}
+.active .count { color: #6d28d9; background: #fff; }
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  font-size: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.user strong { display: block; color: var(--navy-900); font-weight: 600; }
+.user a { font-size: 0.72rem; color: var(--gold-700); }
+.user a:hover { text-decoration: underline; }
+.avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(5, 4, 10, 0.65);
+}
+
+/* ---------- main ---------- */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.5rem;
+  padding: 0 1rem;
+  background: rgba(11, 10, 16, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.burger { padding: 0.5rem; font-size: 1.1rem; color: var(--navy-800); }
+.topTitle { flex: 1; font-size: 0.8rem; font-weight: 500; color: var(--navy-600); }
+.site { font-size: 0.75rem; font-weight: 500; color: var(--gold-700); }
+.site:hover { text-decoration: underline; }
+.content { flex: 1; padding: 1.5rem 1rem 3rem; }
+
+@media (min-width: 1024px) {
+  .side { transform: none; }
+  .main { margin-left: 16rem; }
+  .burger, .backdrop { display: none; }
+  .top { padding: 0 2rem; }
+  .content { padding: 2rem 2rem 4rem; }
+}
+
+/* Reports are printed / saved as PDF: go back to ink on paper. */
+@media print {
+  .shell {
+    --navy-950: #0f1b2d; --navy-900: #16263e; --navy-800: #1f3352;
+    --navy-700: #2e4568; --navy-600: #3e526f; --navy-500: #566982;
+    --ivory-50: #fff; --ivory-100: #f3efea; --ivory-200: #e8e2d9; --ivory-300: #d8cfc2;
+    --gold-700: #8f6f38; --gold-800: #6e5326;
+    --surface: #fff; --field: #fff; --line: #e8e2d9;
+    --ok-fg: #166534; --bad-fg: #991b1b; --warn-fg: #92400e; --info-fg: #1e40af;
+    color-scheme: light;
+    background: #fff;
+  }
+}

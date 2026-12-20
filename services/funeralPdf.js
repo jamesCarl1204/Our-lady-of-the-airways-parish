@@ -1,7 +1,7 @@
 import PDFDocument from 'pdfkit';
 import { header } from './certificatePdfExtra.js';
 import { ymd } from '../utils/format.js';
-import { SACRAMENT_KEYS, MORTUARY_RATE, totalInWords } from '../utils/funeral.js';
+import { SACRAMENT_KEYS, totalInWords } from '../utils/funeral.js';
 
 const L = 56;
 const SAC_LABEL = { baptism: 'Baptism', confirmation: 'Confirmation', communion: 'Communion', confession: 'Confession', marriage: 'Marriage', extreme_unction: 'Extreme Unction' };

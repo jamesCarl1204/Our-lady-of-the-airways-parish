@@ -5,7 +5,6 @@ import { storeFile, removeStored } from './fileStorage.js';
 import { getFees, assertDateAvailable } from './settingService.js';
 
 // TODO: keep in sync with EXTRA_SPONSOR_FEE in src/data/certificates.js (the server decides the fee).
-const EXTRA_SPONSOR_FEE = 100;
 const MARRIAGE_KINDS = { 'Catholic Church': 'catholic', 'Non-Catholic Church': 'non_catholic', 'Civil Marriage': 'civil', 'Not Married': 'not_married' };
 const PAY_METHODS = ['pickup', 'gcash'];
 const CONSENT_VERSION = 'v1';

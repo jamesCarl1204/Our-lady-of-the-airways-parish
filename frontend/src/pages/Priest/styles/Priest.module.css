@@ -369,3 +369,58 @@
 @media (min-width: 640px) {
   .quick { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ===================== Dark violet theme (tokens: StaffLayout.module.css) ===================== */
+.stat, .panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.hello h1 { font-weight: 650; }
+.hello p, .quote { color: var(--navy-600); }
+.cross {
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border: 0;
+  box-shadow: 0 14px 30px -12px rgba(168, 85, 247, 0.85);
+}
+.alert { color: var(--warn-fg); background: var(--warn-bg); }
+
+/* stats */
+.statIcon {
+  color: var(--gold-700);
+  background: var(--accent-soft);
+  border-radius: 0.85rem;
+  box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.35);
+}
+.stat small { color: var(--navy-600); }
+.stat b { font-family: var(--font-sans); font-weight: 650; font-variant-numeric: tabular-nums; }
+.trend { font-family: var(--font-sans); }
+.up { color: var(--ok-fg); }
+.down { color: var(--bad-fg); }
+.statLink { color: var(--navy-800); background: transparent; border-color: var(--ivory-300); }
+.statLink:hover { color: #fff; background: var(--accent-soft); border-color: var(--gold-500); }
+
+/* table + row actions: Review = solid violet, Approve = green tint, Reject = outline */
+.table th { color: var(--navy-600); background: var(--ivory-100); }
+.table td { color: var(--navy-700); border-bottom-color: var(--line); }
+.review { color: #fff; background: linear-gradient(135deg, #7c3aed, #a855f7); }
+.review:hover { background: linear-gradient(135deg, #8b4df0, #b36bff); }
+.approve { color: var(--ok-fg); background: var(--ok-bg); }
+.approve:hover { filter: brightness(1.25); }
+.reject { color: var(--navy-800); background: transparent; border-color: var(--ivory-300); }
+.reject:hover { color: var(--bad-fg); background: var(--bad-bg); border-color: transparent; }
+.panelHead a { color: var(--gold-700); }
+
+/* calendar */
+.day:hover { background: var(--ivory-200); }
+.picked, .picked:hover { color: #fff; background: linear-gradient(135deg, #7c3aed, #a855f7); }
+.picked .dot { background: #fff; }
+.dayList { border-top-color: var(--line); }
+
+/* quick actions */
+.quickTile { color: var(--navy-900); background: var(--ivory-100); border-color: var(--line); box-shadow: none; }
+.quickTile i { color: var(--gold-700); background: var(--accent-soft); }
+.quickTile:hover { background: var(--ivory-200); transform: none; }

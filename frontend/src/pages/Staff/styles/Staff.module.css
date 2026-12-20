@@ -970,3 +970,88 @@
   font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: 0;
 }
+
+/* ===================== Dark violet theme (tokens: StaffLayout.module.css) ===================== */
+.pageHead h1 { font-size: 1.75rem; font-weight: 650; }
+
+/* surfaces */
+.stat, .card, .tableWrap, .stepper, .strip, .mini, .fileRow, .mail pre {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+.modal { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+.modalHead, .modalFoot { border-color: var(--line); }
+.modalBody { background: var(--field); }
+.overlay { background: rgba(5, 4, 10, 0.72); backdrop-filter: blur(4px); }
+.note { color: var(--navy-700); background: var(--ivory-100); border: 1px solid var(--line); }
+.match, .proof { background: var(--ivory-100); border-color: var(--line); }
+.thumb, .thumbSm, .chip { background: var(--ivory-100); border-color: var(--ivory-300); }
+.chip i { color: var(--bad-fg); }
+
+/* stat cards */
+.statIcon {
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border-radius: 0.85rem;
+  box-shadow: 0 10px 22px -10px rgba(168, 85, 247, 0.9);
+}
+.stat b { font-family: var(--font-sans); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* form fields */
+.input, .select, .rejectBox textarea { color: var(--navy-900); background: var(--field); border-color: var(--ivory-300); }
+.input::placeholder, .rejectBox textarea::placeholder { color: var(--navy-500); }
+.input:focus, .select:focus, .rejectBox textarea:focus { border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25); }
+.input:disabled { background: var(--ivory-100); }
+.select option { color: var(--navy-900); background: var(--surface); }
+
+/* tables */
+.table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--navy-600);
+  background: var(--ivory-100);
+  border-bottom-color: var(--line);
+}
+.table td { color: var(--navy-700); border-bottom-color: var(--line); }
+.table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+.mini th, .mini td { border-color: var(--line); }
+.mini th { color: var(--navy-600); background: var(--ivory-100); text-transform: none; letter-spacing: 0; }
+.kv small, .strip small, .mail small, .payGrid small { text-transform: none; letter-spacing: 0; font-size: 0.74rem; color: var(--navy-600); }
+
+/* status chips */
+.badge { font-weight: 600; }
+.t_info { color: var(--info-fg); background: var(--info-bg); }
+.t_warn { color: var(--warn-fg); background: var(--warn-bg); }
+.t_ok { color: var(--ok-fg); background: var(--ok-bg); }
+.t_bad { color: var(--bad-fg); background: var(--bad-bg); }
+.t_done { color: var(--navy-700); background: rgba(255, 255, 255, 0.08); }
+.t_muted { color: var(--navy-600); background: transparent; border: 1px solid var(--ivory-300); }
+
+/* tabs */
+.tabs { background: var(--ivory-100); border: 1px solid var(--line); }
+.tab { color: var(--navy-600); }
+.tab.on { color: #fff; background: linear-gradient(135deg, #7c3aed, #a855f7); box-shadow: 0 8px 18px -8px rgba(168, 85, 247, 0.9); }
+
+/* buttons */
+.btn { color: #fff; background: linear-gradient(135deg, #7c3aed, #a855f7); box-shadow: 0 10px 22px -12px rgba(168, 85, 247, 0.95); }
+.btn:hover { transform: none; filter: brightness(1.1); }
+.btnGhost { color: var(--navy-800); border-color: var(--ivory-300); }
+.btnGhost:hover { color: #fff; background: var(--accent-soft); border-color: var(--gold-500); }
+.btnDanger { color: var(--bad-fg); background: var(--bad-bg); border-color: transparent; }
+.btnDanger:hover { background: rgba(248, 113, 113, 0.24); }
+
+/* workflow stepper */
+.stepper b { color: var(--navy-600); background: var(--ivory-200); }
+.stepper .cur b { color: #fff; background: linear-gradient(135deg, #7c3aed, #a855f7); box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2); }
+.stepper .done b { color: var(--gold-700); background: var(--accent-soft); }
+
+/* files, bars, timeline */
+.fileRow.miss { color: var(--bad-fg); background: var(--bad-bg); border-color: transparent; }
+.fileRow.na { color: var(--navy-500); background: transparent; }
+.track { background: var(--ivory-200); }
+.fill { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+.timeline li::before { box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2); }
+.timeline li::after { background: var(--ivory-300); }

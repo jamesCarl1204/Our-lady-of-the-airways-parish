@@ -8,7 +8,6 @@ export const STATUS_LABEL = {
 export const SACRAMENT_KEYS = ['baptism', 'confirmation', 'communion', 'confession', 'marriage', 'extreme_unction'];
 
 // Mortuary Service Agreement item 2. Keep in sync with MORTUARY_RATE in frontend/src/data/certificates.js
-export const MORTUARY_RATE = 5000;
 export const MORTUARY_MAX_NIGHTS = 14;
 
 // Payment status shown to staff: unpaid | for_verification | paid | rejected

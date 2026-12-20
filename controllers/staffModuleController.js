@@ -16,7 +16,6 @@ const actOn = (kind) => async (req, res) => {
 };
 export const actBaptism = actOn('baptism');
 export const actMass = actOn('mass');
-export const actMarriage = actOn('marriage');
 
 export async function retryEmailCtl(req, res) {
   const id = Number(req.params.id);

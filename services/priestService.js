@@ -176,10 +176,8 @@ const longDate = (d) => (d
 const field = (label, value) => ({ label, value: value || null });
 const MARRIAGE_KIND = { catholic: 'Catholic', non_catholic: 'Non-Catholic', civil: 'Civil' };
 const DOC_LABEL = {
-  birth_certificate: 'Birth Certificate', marriage_contract: 'Marriage Contract', no_record: 'Certificate of No Record',
-  groom_baptismal: "Groom's Baptismal Certificate", groom_confirmation: "Groom's Confirmation Certificate",
-  bride_baptismal: "Bride's Baptismal Certificate", bride_confirmation: "Bride's Confirmation Certificate",
-  marriage_license: 'Marriage License', proof: 'Proof of payment',
+  birth_certificate: 'Birth Certificate', no_record: 'Certificate of No Record',
+ proof: 'Proof of payment',
 };
 
 function fieldsFor(kind, r) {

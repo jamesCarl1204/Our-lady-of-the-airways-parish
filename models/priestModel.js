@@ -97,7 +97,7 @@ export async function listApprovedIds() {
   return rows;
 }
 export async function listClearedIds() {
-  const out = { baptism: [], mass: [], marriage: [] };
+  const out = { baptism: [], mass: [] };
   for (const r of await listApprovedIds()) out[r.kind]?.push(Number(r.ref_id));
   for (const kind of ['baptism', 'mass']) {
     const { table, types, fk } = RULES[kind];
@@ -186,10 +186,9 @@ export const updateName = (id, name) => pool.query('UPDATE users SET full_name =
 export const updatePassword = (id, hash) => pool.query('UPDATE users SET password_hash = ? WHERE id = ?', [hash, id]);
 
 // ---- review details ----
-const PAY_FK = { baptism: 'baptism_id', mass: 'mass_id', marriage: 'marriage_id' };
+const PAY_FK = { baptism: 'baptism_id', mass: 'mass_id' };
 const DOCS = {
   baptism: { table: 'baptism_documents', fk: 'baptism_id' },
-  marriage: { table: 'marriage_documents', fk: 'marriage_id' },
 };
 
 export async function getRow(kind, id) {
@@ -198,7 +197,6 @@ export async function getRow(kind, id) {
               JOIN baptism_types t ON t.id = b.baptism_type_id WHERE b.id = ? LIMIT 1`,
     mass: `SELECT m.*, t.title AS type_title FROM mass_intentions m
            JOIN mass_intention_types t ON t.id = m.mass_type_id WHERE m.id = ? LIMIT 1`,
-    marriage: 'SELECT * FROM marriage_bookings WHERE id = ? LIMIT 1',
   }[kind];
   if (!sql) return null;
   const [[r]] = await pool.query(sql, [id]);
@@ -229,7 +227,6 @@ export async function findPriestFile(id) {
     `SELECT f.storage_key, f.mime_type, f.original_name FROM files f
      WHERE f.id = ? AND (
        EXISTS (SELECT 1 FROM baptism_documents d WHERE d.file_id = f.id)
-       OR EXISTS (SELECT 1 FROM marriage_documents d WHERE d.file_id = f.id)
        OR EXISTS (SELECT 1 FROM payments p WHERE p.proof_file_id = f.id AND p.request_id IS NULL))
      LIMIT 1`, [id]);
   return f || null;
