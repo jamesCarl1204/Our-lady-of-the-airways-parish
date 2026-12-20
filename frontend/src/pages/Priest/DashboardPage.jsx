@@ -7,7 +7,7 @@ import ParishCalendar from './components/ParishCalendar.jsx';
 import { typeLabel, titleCase, KIND_LABEL, isOverdue, waitingDays } from './data/priest.js';
 import styles from './styles/Priest.module.css';
 import RevenueChart from '../../components/RevenueChart/RevenueChart.jsx';
- 
+
 const QUICK = [
   { to: '/priest/approvals', icon: 'fa-solid fa-circle-check', label: 'Approve Requests' },
   { to: '/priest/requests', icon: 'fa-regular fa-calendar-days', label: 'View Bookings' },
@@ -52,117 +52,116 @@ export default function PriestDashboardPage() {
 
       {error && <p className={styles.alert}>{error}</p>}
 
-      {/* 1. Summary cards */}
-      <div className={styles.stats}>
-        {stats.map((st) => (
-          <div key={st.label} className={styles.stat}>
-            <span className={styles.statIcon}><i className={st.icon} /></span>
-            <div>
+      <div className={styles.board}>
+        {/* LEFT: summary cards */}
+        <div className={styles.statsCol}>
+          {stats.map((st) => (
+            <div key={st.label} className={styles.stat}>
+              <span className={styles.statIcon}><i className={st.icon} /></span>
               <small>{st.label}</small>
               <b>{loading ? '—' : st.value ?? 0}</b>
               <Trend change={st.change} />
               <Link to={st.to} className={styles.statLink}>{st.cta} <i className="fa-solid fa-arrow-right" /></Link>
             </div>
-          </div>
-        ))}
-      </div>
-      <RevenueChart trend={data?.revenueTrend} change={s?.revenue.change} loading={loading} style={{ marginBottom: '1.25rem' }} />
-      {/* 2. Requests for review */}
-      <section className={styles.panel} style={{ marginBottom: '1.25rem' }}>
-        <div className={styles.panelHead}>
-          <h2><i className="fa-solid fa-bell" /> Requests for Review</h2>
-          <Link to="/priest/approvals">View all <i className="fa-solid fa-arrow-right" /></Link>
+          ))}
         </div>
-        {loading ? <p className={styles.empty}>Loading...</p> : pending.length === 0 ? (
-          <p className={styles.empty}>Nothing is waiting for your approval.</p>
-        ) : (
-          <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <thead><tr><th>Reference No.</th><th>Request Type</th><th>Requester</th><th>Request Date</th><th>Action</th></tr></thead>
-              <tbody>
-                {pending.map((r) => {
-                  const late = isOverdue(r);
-                  return (
-                    <tr key={`${r.kind}${r.id}`} className={late ? styles.overdueRow : undefined}>
-                    <td><b>{r.reference_no}</b></td>
-                      <td>{typeLabel(r)}</td>
-                      <td>{r.requester}</td>
-                      <td>{fmtDate(r.submitted_at)}{late && <b> · {waitingDays(r)} days</b>}</td>
-                      <td>
-                        <div className={styles.rowActions}>
-                          <button type="button" className={styles.review} onClick={() => setReviewing({ item: r, mode: 'view' })}>Review</button>
-                          <button type="button" className={styles.approve} onClick={() => setReviewing({ item: r, mode: 'approve' })}>Approve</button>
-                          <button type="button" className={styles.reject} onClick={() => setReviewing({ item: r, mode: 'reject' })}>Reject</button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
 
-      <div className={styles.cols}>
-        {/* 3. Upcoming schedules (next 7 days) */}
-        <section className={styles.panel}>
-          <div className={styles.panelHead}><h2><i className="fa-regular fa-clock" /> Upcoming Schedules</h2><span className={styles.legendNote}>Next 7 days</span></div>
-          {loading ? <p className={styles.empty}>Loading...</p> : schedule.length === 0 ? (
-            <p className={styles.empty}>No baptisms or weddings scheduled in the next 7 days.</p>
-          ) : (
-            <ul className={styles.activity}>
-              {schedule.map((e) => (
-                <li key={`${e.kind}${e.id}`}>
-                  <time>{fmtDate(e.date)} · {e.time || '—'}</time>
-                  <span>
-                    <b>{KIND_LABEL[e.kind]}</b> · {e.title}
-                    <small>{e.reference_no} · {e.status === 'pending' ? 'Not yet confirmed' : 'Confirmed'}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {/* CENTER: revenue, requests, activities */}
+        <div className={styles.mainCol}>
+          <RevenueChart trend={data?.revenueTrend} change={s?.revenue.change} loading={loading} />
 
-        {/* 4. Parish calendar */}
-        <section id="calendar" className={styles.panel}>
-          <div className={styles.panelHead}><h2><i className="fa-regular fa-calendar" /> Parish Calendar</h2></div>
-          <ParishCalendar />
-        </section>
-      </div>
+          <section className={styles.panel}>
+            <div className={styles.panelHead}>
+              <h2><i className="fa-solid fa-bell" /> Requests for Review</h2>
+              <Link to="/priest/approvals">View all <i className="fa-solid fa-arrow-right" /></Link>
+            </div>
+            {loading ? <p className={styles.empty}>Loading...</p> : pending.length === 0 ? (
+              <p className={styles.empty}>Nothing is waiting for your approval.</p>
+            ) : (
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead><tr><th>Reference No.</th><th>Request Type</th><th>Requester</th><th>Request Date</th><th>Action</th></tr></thead>
+                  <tbody>
+                    {pending.map((r) => {
+                      const late = isOverdue(r);
+                      return (
+                        <tr key={`${r.kind}${r.id}`} className={late ? styles.overdueRow : undefined}>
+                          <td><b>{r.reference_no}</b></td>
+                          <td>{typeLabel(r)}</td>
+                          <td>{r.requester}</td>
+                          <td>{fmtDate(r.submitted_at)}{late && <b> · {waitingDays(r)} days</b>}</td>
+                          <td>
+                            <div className={styles.rowActions}>
+                              <button type="button" className={styles.review} onClick={() => setReviewing({ item: r, mode: 'view' })}>Review</button>
+                              <button type="button" className={styles.approve} onClick={() => setReviewing({ item: r, mode: 'approve' })}>Approve</button>
+                              <button type="button" className={styles.reject} onClick={() => setReviewing({ item: r, mode: 'reject' })}>Reject</button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
 
-      <div className={styles.cols}>
-        {/* 5. Recent activities (audit trail) */}
-        <section className={styles.panel}>
-          <div className={styles.panelHead}>
-            <h2><i className="fa-solid fa-clock-rotate-left" /> Recent Activities</h2>
-            <Link to="/priest/requests">View all <i className="fa-solid fa-arrow-right" /></Link>
-          </div>
-          {loading ? <p className={styles.empty}>Loading...</p> : activities.length === 0 ? (
-            <p className={styles.empty}>No activity yet.</p>
-          ) : (
-            <ul className={styles.activity}>
-              {activities.map((a) => (
-                <li key={a.id}>
-                  <time>{fmtDateTime(a.at)}</time>
-                  <span>
-                    {a.note} {a.reference_no && <b>({a.reference_no})</b>}
-                    <small>{a.role === 'priest' ? titleCase(a.actor) : a.actor}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+          <section className={styles.panel}>
+            <div className={styles.panelHead}>
+              <h2><i className="fa-solid fa-clock-rotate-left" /> Recent Activities</h2>
+              <Link to="/priest/requests">View all <i className="fa-solid fa-arrow-right" /></Link>
+            </div>
+            {loading ? <p className={styles.empty}>Loading...</p> : activities.length === 0 ? (
+              <p className={styles.empty}>No activity yet.</p>
+            ) : (
+              <ul className={styles.activity}>
+                {activities.map((a) => (
+                  <li key={a.id}>
+                    <time>{fmtDateTime(a.at)}</time>
+                    <span>
+                      {a.note} {a.reference_no && <b>({a.reference_no})</b>}
+                      <small>{a.role === 'priest' ? titleCase(a.actor) : a.actor}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
 
-        {/* 6. Quick actions */}
-        <section className={styles.panel}>
-          <div className={styles.panelHead}><h2><i className="fa-solid fa-bolt" /> Quick Actions</h2></div>
-          <div className={styles.quick}>
-            {QUICK.map((q) => <Link key={q.label} to={q.to} className={styles.quickTile}><i className={q.icon} /> {q.label}</Link>)}
-          </div>
-        </section>
+        {/* RIGHT: calendar, schedules, quick actions */}
+        <div className={styles.sideCol}>
+          <section id="calendar" className={styles.panel}>
+            <div className={styles.panelHead}><h2><i className="fa-regular fa-calendar" /> Parish Calendar</h2></div>
+            <ParishCalendar />
+          </section>
+
+          <section className={styles.panel}>
+            <div className={styles.panelHead}><h2><i className="fa-regular fa-clock" /> Upcoming Schedules</h2><span className={styles.legendNote}>Next 7 days</span></div>
+            {loading ? <p className={styles.empty}>Loading...</p> : schedule.length === 0 ? (
+              <p className={styles.empty}>No baptisms or weddings in the next 7 days.</p>
+            ) : (
+              <ul className={styles.activity}>
+                {schedule.map((e) => (
+                  <li key={`${e.kind}${e.id}`}>
+                    <time>{fmtDate(e.date)} · {e.time || '—'}</time>
+                    <span>
+                      <b>{KIND_LABEL[e.kind]}</b> · {e.title}
+                      <small>{e.reference_no} · {e.status === 'pending' ? 'Not yet confirmed' : 'Confirmed'}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className={styles.panel}>
+            <div className={styles.panelHead}><h2><i className="fa-solid fa-bolt" /> Quick Actions</h2></div>
+            <div className={styles.quick}>
+              {QUICK.map((q) => <Link key={q.label} to={q.to} className={styles.quickTile}><i className={q.icon} /> {q.label}</Link>)}
+            </div>
+          </section>
+        </div>
       </div>
 
       {reviewing && <ReviewModal key={`${reviewing.item.kind}${reviewing.item.id}`} item={reviewing.item} initialMode={reviewing.mode}
