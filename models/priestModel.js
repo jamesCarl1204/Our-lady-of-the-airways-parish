@@ -231,3 +231,14 @@ export async function findPriestFile(id) {
      LIMIT 1`, [id]);
   return f || null;
 }
+
+// last 6 months, oldest -> newest: [{ ym, total }]
+export async function revenueTrend(months = 6) {
+  const [rows] = await pool.query(
+    `SELECT DATE_FORMAT(verified_at, '%Y-%m') AS ym, COALESCE(SUM(amount), 0) AS total
+     FROM payments
+     WHERE status = 'verified'
+       AND verified_at >= DATE_FORMAT(DATE_SUB(CURDATE(), INTERVAL ? MONTH), '%Y-%m-01')
+     GROUP BY ym ORDER BY ym`, [months - 1]);
+  return rows.map((r) => ({ ym: r.ym, total: Number(r.total) }));
+}

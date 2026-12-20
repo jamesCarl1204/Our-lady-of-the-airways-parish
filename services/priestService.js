@@ -41,26 +41,28 @@ export async function dashboard() {
   const today = ymd(t);
   const week = ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 7));
 
-  const [pending, pendingCount, approved, apNow, apPrev, upcoming, activities, revenue, sched] = await Promise.all([
-    P.listPending(8), P.countPending(), P.countApproved(),
-    P.countApprovedBetween(m0, m1), P.countApprovedBetween(mPrev, m0),
-    P.countUpcoming(), P.listActivities(6), P.revenueByMonth(), P.listSchedule(today, week),
-  ]);
+const [pending, pendingCount, approved, apNow, apPrev, upcoming, activities, revenue, sched, revenueTrend] = await Promise.all([
+  P.listPending(8), P.countPending(), P.countApproved(),
+  P.countApprovedBetween(m0, m1), P.countApprovedBetween(mPrev, m0),
+  P.countUpcoming(), P.listActivities(6), P.revenueByMonth(), P.listSchedule(today, week),
+  P.revenueTrend(6),
+]);
   const revNow = revenue[m0.slice(0, 7)] || 0;
   const revPrev = revenue[mPrev.slice(0, 7)] || 0;
 
   return {
-    stats: {
-      pending: pendingCount, approved, upcoming,
-      approvedChange: trend(apNow, apPrev),
-      revenue: { current: revNow, previous: revPrev, change: trend(revNow, revPrev) },
-    },
-    pending: pending.map(toItem),
-    schedule: sched
-      .filter((s) => ['baptism', 'marriage'].includes(s.kind)) // funerals will join once that module exists
-      .map((s) => ({ kind: s.kind, id: s.id, reference_no: s.reference_no, status: s.status, date: ymd(s.d), time: s.t, title: s.title })),
-    activities: activities.map(toActivity),
-  };
+  stats: {
+    pending: pendingCount, approved, upcoming,
+    approvedChange: trend(apNow, apPrev),
+    revenue: { current: revNow, previous: revPrev, change: trend(revNow, revPrev) },
+  },
+  revenueTrend,
+  pending: pending.map(toItem),
+  schedule: sched
+    .filter((s) => ['baptism', 'marriage'].includes(s.kind))
+    .map((s) => ({ kind: s.kind, id: s.id, reference_no: s.reference_no, status: s.status, date: ymd(s.d), time: s.t, title: s.title })),
+  activities: activities.map(toActivity),
+};
 }
 
 export async function listApprovals() { return { items: (await P.listPending(200)).filter((r) => KINDS.includes(r.kind)).map(toItem) }; }
