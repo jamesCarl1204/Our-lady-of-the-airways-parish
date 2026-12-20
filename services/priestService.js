@@ -50,6 +50,9 @@ export async function dashboard() {
   const revPrev = revenue[mPrev.slice(0, 7)] || 0;
 
   return {
+    revenueTrend: Object.entries(revenue)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([ym, total]) => ({ ym, total })),
     stats: {
       pending: pendingCount, approved, upcoming,
       approvedChange: trend(apNow, apPrev),
