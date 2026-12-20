@@ -7,11 +7,13 @@ import Badge from '../Staff/components/Badge.jsx';
 import ApproveModal from './components/ApproveModal.jsx';
 import { call, nice, ROLE_LABEL } from './data/admin.js';
 import styles from '../Staff/styles/Staff.module.css';
+import RevenueChart from '../../components/RevenueChart/RevenueChart.jsx';
 
 export default function AdminDashboardPage() {
   const { user, refreshCount } = useOutletContext();
   const { data, error, loading, reload } = useApi('/api/admin/dashboard');
-  const [approving, setApproving] = useState(null);
+  
+  const { data: rep, loading: repLoading } = useApi('/api/admin/reports');const [approving, setApproving] = useState(null);
   const s = data?.stats;
 
   const stats = [
@@ -52,7 +54,7 @@ export default function AdminDashboardPage() {
           </Link>
         ))}
       </div>
-
+      <RevenueChart trend={rep?.revenue?.monthly} loading={repLoading} style={{ marginBottom: '1.25rem' }} />
       <div className={styles.cols}>
         <div className={styles.stack}>
           <div className={styles.card}>

@@ -6,6 +6,7 @@ import ReviewModal from './components/ReviewModal.jsx';
 import ParishCalendar from './components/ParishCalendar.jsx';
 import { typeLabel, titleCase, KIND_LABEL, isOverdue, waitingDays } from './data/priest.js';
 import styles from './styles/Priest.module.css';
+import RevenueChart from '../../components/RevenueChart/RevenueChart.jsx';
 
 const QUICK = [
   { to: '/priest/approvals', icon: 'fa-solid fa-circle-check', label: 'Approve Requests' },
@@ -65,7 +66,7 @@ export default function PriestDashboardPage() {
           </div>
         ))}
       </div>
-
+      <RevenueChart trend={data?.revenueTrend} change={s?.revenue.change} loading={loading} style={{ marginBottom: '1.25rem' }} />
       {/* 2. Requests for review */}
       <section className={styles.panel} style={{ marginBottom: '1.25rem' }}>
         <div className={styles.panelHead}>

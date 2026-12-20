@@ -1,0 +1,101 @@
+/* Uses the portal tokens from StaffLayout.module.css (.shell): --surface, --line, --navy-*, --ok-fg, --bad-fg */
+.card {
+  padding: 1.25rem 1.25rem 0.75rem;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.head h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+.head small {
+  font-size: 0.74rem;
+  color: var(--navy-600);
+}
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  margin: 0.6rem 0 0.5rem;
+}
+.figure b {
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy-900);
+}
+.up,
+.down {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.up { color: var(--ok-fg); }
+.down { color: var(--bad-fg); }
+
+.plot {
+  position: relative;
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.tick {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--navy-600);
+}
+.line {
+  filter: drop-shadow(0 4px 10px rgba(168, 85, 247, 0.55));
+}
+.cursor {
+  stroke: rgba(192, 132, 252, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.dot {
+  fill: #fff;
+  stroke: #a855f7;
+  stroke-width: 3;
+}
+.tip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.7rem;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 0.8rem));
+  background: var(--ivory-200);
+  border: 1px solid var(--ivory-300);
+  border-radius: 0.6rem;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7);
+}
+.tip small {
+  font-size: 0.7rem;
+  color: var(--navy-600);
+}
+.tip b {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--navy-900);
+}
+.empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--navy-600);
+}
