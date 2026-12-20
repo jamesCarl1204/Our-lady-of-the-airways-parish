@@ -7,7 +7,7 @@ import ParishCalendar from './components/ParishCalendar.jsx';
 import { typeLabel, titleCase, KIND_LABEL, isOverdue, waitingDays } from './data/priest.js';
 import styles from './styles/Priest.module.css';
 import RevenueChart from '../../components/RevenueChart/RevenueChart.jsx';
-
+ 
 const QUICK = [
   { to: '/priest/approvals', icon: 'fa-solid fa-circle-check', label: 'Approve Requests' },
   { to: '/priest/requests', icon: 'fa-regular fa-calendar-days', label: 'View Bookings' },
