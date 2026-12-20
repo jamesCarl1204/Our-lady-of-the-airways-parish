@@ -83,8 +83,8 @@ export default function PriestDashboardPage() {
                 {pending.map((r) => {
                   const late = isOverdue(r);
                   return (
-                    <tr key={`${r.kind}${r.id}`} style={late ? { background: '#fef2f2', color: '#991b1b' } : undefined}>
-                      <td><b>{r.reference_no}</b></td>
+                    <tr key={`${r.kind}${r.id}`} className={late ? styles.overdueRow : undefined}>
+                    <td><b>{r.reference_no}</b></td>
                       <td>{typeLabel(r)}</td>
                       <td>{r.requester}</td>
                       <td>{fmtDate(r.submitted_at)}{late && <b> · {waitingDays(r)} days</b>}</td>

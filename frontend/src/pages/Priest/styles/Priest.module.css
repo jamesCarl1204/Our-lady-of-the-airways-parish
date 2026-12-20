@@ -440,3 +440,11 @@
 .stat b { font-size: 1.6rem; }
 .table th { background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .panelHead h2 { font-size: 1.15rem; }
+
+.overdueRow {
+  background: var(--bad-bg);
+}
+
+.overdueRow td {
+  color: var(--bad-fg);
+}
