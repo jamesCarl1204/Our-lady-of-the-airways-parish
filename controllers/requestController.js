@@ -1,4 +1,5 @@
-import { submitCertificateRequest, ValidationError } from '../utils/validate.js';
+import { submitCertificateRequest } from '../services/requestService.js';
+import { ValidationError } from '../utils/validate.js';
 
 const run = (kind, req, res) =>
   submitCertificateRequest(kind, req.body || {}, req.file)
