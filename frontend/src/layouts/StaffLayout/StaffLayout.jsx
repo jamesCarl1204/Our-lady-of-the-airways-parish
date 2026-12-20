@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Outlet, Link } from 'react-router-dom';
 import { useStaff } from '../../pages/Staff/data/store.js';
-import staffBg from '../../assets/serviceBackground.png';
 import styles from './StaffLayout.module.css';
 import DialogHost from '../../pages/Staff/components/DialogHost.jsx'
 
@@ -40,8 +39,8 @@ export default function StaffLayout() {
   };
 
   return (
-    <div className={styles.shell} style={{ '--staff-bg': `url("${staffBg}")` }}>
-      <aside className={`${styles.side} ${open ? styles.open : ''}`}>
+<div className={styles.shell}>
+<aside className={`${styles.side} ${open ? styles.open : ''}`}>
         <Link to="/staff" className={styles.brand} onClick={close}>
           <span className={styles.logo}><i className="fa-solid fa-church" /></span>
           <span><strong>OLAP</strong><small>Staff Portal</small></span>

@@ -25,5 +25,4 @@ export async function call(method, path, body, title = 'Action failed') {
   return r;
 }
 
-export const bytes = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 export const nice = (s) => String(s || '').replaceAll('_', ' ');

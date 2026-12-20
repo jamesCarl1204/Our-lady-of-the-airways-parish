@@ -111,28 +111,22 @@ export function buildEmail(req, issued, kind) {
   };
 }
 
-export function buildBaptismEmail(b, kind, sched, reason) {
+export function buildBaptismEmail(b, kind, sched) {
   const type = BAPTISM_TYPES.find((t) => t.id === b.type_id);
   const s = sched || { date: b.confirmed_date, time: b.confirmed_time };
   const child = [b.child.given, b.child.middle, b.child.surname].filter(Boolean).join(' ');
-  if (kind === 'rejected') {
-    return { to: b.email, subject: 'Your Baptism Request Could Not Be Approved', attachment: null,
-      body: `Hello, ${b.parent_name}!\n\nYour Baptism request for ${child} (${b.reference_no}) could not be approved.\n\nReason: ${reason}\n\nNO REQUIREMENTS, NO BAPTISM. Please contact the parish office.${SIGN}` };
-  }
+
   return {
     to: b.email, subject: 'Your Baptism Schedule Is Confirmed', attachment: null,
     body: `Hello, ${b.parent_name}!\n\nYour Baptism request for ${child} has been approved.\n\nSchedule: ${longDay(s.date)}, ${s.time} (${type?.title})\nRequest Reference Number: ${b.reference_no}\n\nPlease arrive at least one (1) hour before the scheduled baptism.\nOn the day of the baptism, please bring the hard copies (xerox) of all the requirements and your payment receipt for verification.${SIGN}`,
   };
 }
 
-export function buildMassEmail(m, kind, sched, reason) {
+export function buildMassEmail(m, kind, sched) {
   const type = MASS_TYPES.find((t) => t.id === m.type_id);
   const s = sched || { date: m.confirmed_date, time: m.confirmed_time };
   const to = m.email || m.phone;
-  if (kind === 'rejected') {
-    return { to, subject: 'Your Mass Intention Request Could Not Be Approved', attachment: null,
-      body: `Hello, ${m.requestor}!\n\nYour Mass Intention request (${m.reference_no}) was not accepted.\n\nReason: ${reason}\n\nPlease contact the Parish Office.${SIGN}` };
-  }
+
   return {
     to, subject: 'Your Mass Intention Is Confirmed', attachment: null,
     body: `Hello, ${m.requestor}!\n\nYour Mass Intention request has been approved by the Parish Office.\n\nRequest Reference Number: ${m.reference_no}\nName of Requestor: ${m.requestor}\nName of Person to be Prayed For: ${m.prayed_for}\nType of Mass Intention: ${type?.title}\nConfirmed Date of Mass: ${longDay(s.date)}\nConfirmed Mass Schedule: ${s.time}\nPayment Method: ${m.payment.method === 'gcash' ? 'GCash' : 'Cash'}\nPayment Status: Paid\nRequest Status: Approved${SIGN}`,
@@ -179,7 +173,6 @@ async function actM(path, id, action, body, refresh) {
   }
 }
 const sched = (s) => ({ date: s.date, time: s.time });
-const reasoned = (msg, fn) => async (id, reason) => { const r = reason ?? await ask(msg); return r && fn(id, r); };
 
 export const actions = {
   // certificate requests

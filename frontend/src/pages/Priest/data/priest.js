@@ -2,7 +2,6 @@ import { notify } from '../../Staff/data/dialog.js';
 import { BAPTISM_STATUS, FUNERAL_STATUS } from '../../Staff/data/mock.js';
 // Certificates are handled by the staff only, so they are not part of the priest side.
 export const KIND_LABEL = { baptism: 'Baptism Registration', mass: 'Mass Intention' };
-export const KIND_ICON = { baptism: 'fa-solid fa-water', mass: 'fa-solid fa-hands-praying' };
 
 export const typeLabel = (row) => (row.kind === 'funeral'
   ? (row.sub_type === 'burial' ? 'Burial Service' : 'Mortuary Service')

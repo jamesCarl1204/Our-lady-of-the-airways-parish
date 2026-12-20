@@ -1,5 +1,3 @@
-// Staff portal labels and empty data placeholders.
-// TODO: replace with API calls once the backend is ready.
 export const PARISH_PRIEST = 'REV. FR. RICARDO F. VALENCIA, JR.';
 export const STATUS = {
   submitted:     { label: 'Submitted',     tone: 'info' },
@@ -26,21 +24,8 @@ export const PAYMENT_STATUS = {
   rejected:       { label: 'Rejected',       tone: 'bad' },
   paid_on_pickup: { label: 'Pay on pickup',  tone: 'info' },
 };
-
-// TODO: seed from API — empty until real backend is connected
-export const REQUESTS = [];
-
 // TODO: seed from API
-export const EVENTS = {};
 
-// TODO: seed from API
-export const REGISTRY = [];
-
-// TODO: seed from API
-export const MARRIAGES = [];
-
-// TODO: seed from API
-export const EMAILS = [];
 
 export const peso = (n) => `₱${Number(n).toFixed(2)}`;
 export const fmtDate = (d) => d ? new Date(d).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
@@ -48,11 +33,6 @@ export const fmtDateTime = (d) => d ? new Date(d).toLocaleString('en-PH', { mont
 
 export const fmtLong = (d) => d ? new Date(d).toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
 
-// TODO: seed from API
-export const ISSUED = {};
-
-// =====================================================================
-// Baptism Registration + Mass Intention (staff side)
 // =====================================================================
 export const BAPTISM_STATUS = {
   pending:   { label: 'Pending',   tone: 'warn' },
@@ -74,11 +54,7 @@ export const MASS_PAYMENT = {
   rejected:         { label: 'Rejected',         tone: 'bad' },
 };
 
-// TODO: seed from API
-export const BAPTISMS = [];
 
-// TODO: seed from API
-export const MASSES = [];
 
 // =====================================================================
 // Burial & Mortuary Services

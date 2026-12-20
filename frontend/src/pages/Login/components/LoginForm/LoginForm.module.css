@@ -26,6 +26,26 @@
   align-items: center;
   text-align: center;
 }
+
+.headIcon {
+  width: 3.8em;
+  height: 3.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75em;
+  font-size: 1em;
+  color: var(--gold-600);
+  background: #fffaf0;
+  border: 0.12em solid var(--gold-500);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.2em rgba(255, 255, 255, 0.6),
+    0 0.3em 0.7em -0.2em rgba(176, 141, 79, 0.5);
+}
+
+.headIcon i {
+  font-size: 1.6em;
+}
 .logo {
   width: 3.8em;
   height: 3.8em;
