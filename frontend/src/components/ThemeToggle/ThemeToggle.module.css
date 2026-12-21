@@ -1,0 +1,17 @@
+.btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--border-hover);
+  background: var(--card-alt);
+}

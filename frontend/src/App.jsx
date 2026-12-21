@@ -106,7 +106,7 @@ export default function App() {
         </Route>
 
         {/* Parish Priest (admin can view too) */}
-        <Route element={<ProtectedRoute roles={['priest']} />}>
+        <Route >
           <Route path="/priest" element={<PriestLayout />}>
             <Route index element={<PriestDashboardPage />} />
             <Route path="approvals" element={<ApprovalsPage />} />

@@ -4,6 +4,7 @@ import DialogHost from '../../pages/Staff/components/DialogHost.jsx';
 import { titleCase } from '../../pages/Priest/data/priest.js';
 // Same sidebar look as the staff portal.
 import styles from '../StaffLayout/StaffLayout.module.css';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle.jsx';
 
 const NAV = [
   { to: '/priest', label: 'Dashboard', icon: 'fa-solid fa-house', end: true },
@@ -81,6 +82,8 @@ export default function PriestLayout() {
             <i className="fa-solid fa-bars" />
           </button>
           <span className={styles.topTitle}>Our Lady of the Airways Parish</span>
+           <ThemeToggle />
+
           <span className={styles.site}>
             {new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}
           </span>

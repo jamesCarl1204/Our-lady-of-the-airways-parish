@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Outlet, Link, useOutletContext } from 'react-router-dom';
 import DialogHost from '../../pages/Staff/components/DialogHost.jsx';
 import styles from '../StaffLayout/StaffLayout.module.css';
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle.jsx';
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: 'fa-solid fa-house', end: true },
@@ -75,6 +76,7 @@ export default function AdminLayout() {
         <header className={styles.top}>
           <button className={styles.burger} onClick={() => setOpen(true)} aria-label="Open menu"><i className="fa-solid fa-bars" /></button>
           <span className={styles.topTitle}>Our Lady of the Airways Parish</span>
+          <ThemeToggle />
           <span className={styles.site}>{new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
         </header>
         <div className={styles.content}>

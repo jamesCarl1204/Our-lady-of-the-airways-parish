@@ -1081,3 +1081,61 @@ a.stat:hover, .stat:hover { border-color: rgba(168, 85, 247, 0.3); }
 .tabs { background: rgba(255, 255, 255, 0.03); }
 .tab.on { box-shadow: 0 0 16px rgba(168, 85, 247, 0.4); }
 .btn { background: linear-gradient(90deg, #6d28d9, #9333ea 55%, #a855f7); box-shadow: 0 0 16px rgba(168, 85, 247, 0.35); }
+
+/* ================= GOLD PREMIUM (paste at the very end) ================= */
+.stat, .card, .tableWrap, .stepper, .strip, .mini, .fileRow, .mail pre {
+  background: #161410;
+  border: 1px solid #2b271f;
+  border-radius: 0.875rem;
+  box-shadow: none;
+}
+.card:hover, .stat:hover, a.stat:hover { border-color: #6e5b26; }
+.modal { background: #161410; border: 1px solid #2b271f; }
+.modalBody { background: #11100d; }
+.overlay { background: rgba(0, 0, 0, 0.75); }
+
+/* KPI icon */
+.statIcon {
+  color: #d4af37; background: #211d15; border: 1px solid #3c3422;
+  border-radius: 0.5rem; box-shadow: none;
+}
+.stat b { color: #f5f2ea; font-weight: 700; }
+
+/* inputs */
+.input:focus, .select:focus, .rejectBox textarea:focus {
+  border-color: #d4af37; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* tabs */
+.tabs { background: #11100d; border: 1px solid #2b271f; }
+.tab.on {
+  color: #0c0b09; font-weight: 700; background: #d4af37;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+}
+
+/* buttons */
+.btn {
+  color: #0c0b09; font-weight: 700; background: #d4af37;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+}
+.btn:hover { filter: brightness(1.08); }
+.btnGhost { color: #e8e4d8; border-color: #2b271f; }
+.btnGhost:hover { color: #f0cf65; background: rgba(212, 175, 55, 0.12); border-color: #6e5b26; }
+
+/* stepper */
+.stepper .cur b { color: #0c0b09; background: #d4af37; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); }
+.stepper .done b { color: #f0cf65; background: rgba(212, 175, 55, 0.12); }
+
+/* bars + timeline */
+.track { background: #26231b; }
+.fill { background: #d4af37; box-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
+.timeline li::before { background: #d4af37; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
+.timeline li::after { background: #2b271f; }
+
+/* tables */
+.table th { color: #9c9584; border-bottom: 1px solid #2b271f; }
+.table td { border-bottom-color: #221f18; }
+.table tbody tr:hover { background: #1c1914; }
+
+.t_done { color: var(--text-2); background: var(--card-alt); }
+.modal { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }

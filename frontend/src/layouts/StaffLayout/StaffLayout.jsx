@@ -3,6 +3,7 @@ import { NavLink, Outlet, Link } from 'react-router-dom';
 import { useStaff } from '../../pages/Staff/data/store.js';
 import styles from './StaffLayout.module.css';
 import DialogHost from '../../pages/Staff/components/DialogHost.jsx'
+import ThemeToggle from '../../components/ThemeToggle/ThemeToggle.jsx';
 
 const NAV = [
   { to: '/staff', label: 'Dashboard', icon: 'fa-solid fa-house', end: true },
@@ -75,6 +76,8 @@ export default function StaffLayout() {
             <i className="fa-solid fa-bars" />
           </button>
           <span className={styles.topTitle}>Our Lady of the Airways Parish</span>
+         <ThemeToggle />
+
         </header>
         <div className={styles.content}><Outlet /></div>
       </div>

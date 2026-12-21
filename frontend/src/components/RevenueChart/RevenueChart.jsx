@@ -1,11 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import styles from './RevenueChart.module.css';
 
 // trend: [{ ym: '2026-07', total: 1234 }, ...] oldest -> newest (verified payments per month)
 // change: optional % vs last month. If omitted, it is computed from the last two months.
 
 const DEFAULT_W = 640;
-const H = 190;          // fixed height: the chart stays compact on any screen
+const H = 190;
 const PL = 46;
 const PR = 14;
 const PT = 12;
@@ -20,7 +20,6 @@ const pesoShort = (n) => {
 };
 const monShort = (ym) => new Date(`${ym}-01T00:00:00`).toLocaleDateString('en-PH', { month: 'short' });
 const monLong = (ym) => new Date(`${ym}-01T00:00:00`).toLocaleDateString('en-PH', { month: 'short', year: 'numeric' });
-const clamp = (v) => Math.min(H - PB, Math.max(PT, v));
 
 function niceScale(max) {
   const m = max > 0 ? max : 1000;
@@ -33,26 +32,23 @@ function niceScale(max) {
   return { step, top: step * TICKS };
 }
 
-// Smooth line through the points (Catmull-Rom converted to Bezier curves).
+// Same smooth curve as the reference (control points at the middle x of each segment).
 function curve(pts) {
   let d = `M${pts[0].x},${pts[0].y}`;
   for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[i + 2] || p2;
-    d += ` C${p1.x + (p2.x - p0.x) / 6},${clamp(p1.y + (p2.y - p0.y) / 6)} ${p2.x - (p3.x - p1.x) / 6},${clamp(p2.y - (p3.y - p1.y) / 6)} ${p2.x},${p2.y}`;
+    const p0 = pts[i];
+    const p1 = pts[i + 1];
+    const cx = (p0.x + p1.x) / 2;
+    d += ` C${cx},${p0.y} ${cx},${p1.y} ${p1.x},${p1.y}`;
   }
   return d;
 }
 
 export default function RevenueChart({ trend = [], change, loading = false, title = 'Revenue Performance', style }) {
-  const gid = useId().replace(/:/g, '');
   const [hover, setHover] = useState(null);
   const [W, setW] = useState(DEFAULT_W);
   const wrapRef = useRef(null);
 
-  // Draw at the real width so the text is never stretched and the height stays fixed.
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return undefined;
@@ -130,17 +126,6 @@ export default function RevenueChart({ trend = [], change, loading = false, titl
           <>
             <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" onPointerMove={onMove} onPointerLeave={() => setHover(null)}
               aria-label={`${title}: ${pesoFull(total)} in total, from ${monLong(rows[0].ym)} to ${monLong(rows[rows.length - 1].ym)}`}>
-              <defs>
-                <linearGradient id={`fill${gid}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#a855f7" stopOpacity="0.45" />
-                  <stop offset="60%" stopColor="#7e22ce" stopOpacity="0.14" />
-                  <stop offset="100%" stopColor="#7c3aed" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id={`stroke${gid}`} x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#a855f7" />
-                  <stop offset="100%" stopColor="#c084fc" />
-                </linearGradient>
-              </defs>
 
               {Array.from({ length: TICKS + 1 }, (_, i) => {
                 const y = PT + ((H - PT - PB) / TICKS) * (TICKS - i);
@@ -152,19 +137,21 @@ export default function RevenueChart({ trend = [], change, loading = false, titl
                 );
               })}
 
-              <path d={model.area} fill={`url(#fill${gid})`} />
-              <path d={model.line} fill="none" stroke={`url(#stroke${gid})`} strokeWidth="2.5" strokeLinecap="round" className={styles.line} />
+              {/* flat tint, no gradient (like the reference) */}
+              <path d={model.area} className={styles.area} />
+              <path d={model.line} className={styles.line} />
 
-              {model.pts.map((p, i) => (i % labelEvery === 0 || i === model.pts.length - 1) && (
-                <text key={p.ym} x={p.x} y={H - 8} textAnchor="middle" className={styles.tick}>{monShort(p.ym)}</text>
+              {active && <line x1={active.x} x2={active.x} y1={PT} y2={H - PB} className={styles.cursor} />}
+
+              {/* data dots */}
+              {model.pts.map((p, i) => (
+                <circle key={p.ym} cx={p.x} cy={p.y} r={i === hover ? 5.5 : 3.5}
+                  className={i === hover ? styles.dotActive : styles.dot} />
               ))}
 
-              {active && (
-                <g>
-                  <line x1={active.x} x2={active.x} y1={PT} y2={H - PB} className={styles.cursor} />
-                  <circle cx={active.x} cy={active.y} r="4.5" className={styles.dot} />
-                </g>
-              )}
+              {model.pts.map((p, i) => (i % labelEvery === 0 || i === model.pts.length - 1) && (
+                <text key={`l${p.ym}`} x={p.x} y={H - 8} textAnchor="middle" className={styles.tick}>{monShort(p.ym)}</text>
+              ))}
             </svg>
 
             {active && (
