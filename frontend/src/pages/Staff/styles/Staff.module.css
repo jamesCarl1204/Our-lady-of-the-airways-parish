@@ -1084,58 +1084,58 @@ a.stat:hover, .stat:hover { border-color: rgba(168, 85, 247, 0.3); }
 
 /* ================= GOLD PREMIUM (paste at the very end) ================= */
 .stat, .card, .tableWrap, .stepper, .strip, .mini, .fileRow, .mail pre {
-  background: #161410;
-  border: 1px solid #2b271f;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 0.875rem;
   box-shadow: none;
 }
-.card:hover, .stat:hover, a.stat:hover { border-color: #6e5b26; }
-.modal { background: #161410; border: 1px solid #2b271f; }
-.modalBody { background: #11100d; }
+.card:hover, .stat:hover, a.stat:hover { border-color: var(--border-hover); }
+.modal { background: var(--card); border: 1px solid var(--border); }
+.modalBody { background: var(--bg-alt); }
 .overlay { background: rgba(0, 0, 0, 0.75); }
 
 /* KPI icon */
 .statIcon {
-  color: #d4af37; background: #211d15; border: 1px solid #3c3422;
+  color: var(--gold); background: var(--icon-bg); border: 1px solid var(--icon-border);
   border-radius: 0.5rem; box-shadow: none;
 }
-.stat b { color: #f5f2ea; font-weight: 700; }
+.stat b { color: var(--text); font-weight: 700; }
 
 /* inputs */
 .input:focus, .select:focus, .rejectBox textarea:focus {
-  border-color: #d4af37; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
 }
 
 /* tabs */
-.tabs { background: #11100d; border: 1px solid #2b271f; }
+.tabs { background: var(--bg-alt); border: 1px solid var(--border); }
 .tab.on {
-  color: #0c0b09; font-weight: 700; background: #d4af37;
+  color: var(--on-gold); font-weight: 700; background: var(--gold);
   box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
 }
 
 /* buttons */
 .btn {
-  color: #0c0b09; font-weight: 700; background: #d4af37;
+  color: var(--on-gold); font-weight: 700; background: var(--gold);
   box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
 }
 .btn:hover { filter: brightness(1.08); }
-.btnGhost { color: #e8e4d8; border-color: #2b271f; }
-.btnGhost:hover { color: #f0cf65; background: rgba(212, 175, 55, 0.12); border-color: #6e5b26; }
+.btnGhost { color: var(--text-2); border-color: var(--border); }
+.btnGhost:hover { color: var(--gold-bright); background: rgba(212, 175, 55, 0.12); border-color: var(--border-hover); }
 
 /* stepper */
-.stepper .cur b { color: #0c0b09; background: #d4af37; box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); }
-.stepper .done b { color: #f0cf65; background: rgba(212, 175, 55, 0.12); }
+.stepper .cur b { color: var(--on-gold); background: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); }
+.stepper .done b { color: var(--gold-bright); background: rgba(212, 175, 55, 0.12); }
 
 /* bars + timeline */
-.track { background: #26231b; }
-.fill { background: #d4af37; box-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
-.timeline li::before { background: #d4af37; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
-.timeline li::after { background: #2b271f; }
+.track { background: var(--track); }
+.fill { background: var(--gold); box-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
+.timeline li::before { background: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
+.timeline li::after { background: var(--border); }
 
 /* tables */
-.table th { color: #9c9584; border-bottom: 1px solid #2b271f; }
-.table td { border-bottom-color: #221f18; }
-.table tbody tr:hover { background: #1c1914; }
+.table th { color: var(--muted); border-bottom: 1px solid var(--border); }
+.table td { border-bottom-color: var(--row-line); }
+.table tbody tr:hover { background: var(--card-alt); }
 
 .t_done { color: var(--text-2); background: var(--card-alt); }
 .modal { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
