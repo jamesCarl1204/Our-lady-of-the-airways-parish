@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, Link } from 'react-router-dom';
+import { NavLink, Outlet, Link, useLocation } from 'react-router-dom';
 import { useStaff } from '../../pages/Staff/data/store.js';
 import styles from './StaffLayout.module.css';
 import DialogHost from '../../pages/Staff/components/DialogHost.jsx'
@@ -20,6 +20,7 @@ const NAV = [
 ];
 
 export default function StaffLayout() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const { requests, issued, baptisms, masses } = useStaff();
   const counts = {
@@ -49,7 +50,7 @@ export default function StaffLayout() {
 
         <nav className={styles.nav}>
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} onClick={close}
+            <NavLink key={n.to} to={n.to} end={n.end} onClick={close} data-label={n.label} aria-label={n.label}
               className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>
               <i className={n.icon} /> {n.label}
               {counts[n.to] > 0 && <span className={styles.count}>{counts[n.to]}</span>}
@@ -79,7 +80,7 @@ export default function StaffLayout() {
          <ThemeToggle />
 
         </header>
-        <div className={styles.content}><Outlet /></div>
+        <div className={styles.content}><div key={pathname} className={styles.page}><Outlet /></div></div>
       </div>
       <DialogHost />
     </div>

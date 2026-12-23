@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import styles from './ThemeToggle.module.css';
 
-const KEY = 'olap-theme';
+const KEY = 'olap-theme-v15';
 
 export function getTheme() {
   try {
     const saved = localStorage.getItem(KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch { /* storage blocked */ }
-  return 'dark';
+  return 'light';
 }
 
 export function applyTheme(theme) {

@@ -1,0 +1,20 @@
+# pack-refs with: peeled fully-peeled sorted 
+4c87cb23a5a7e04b9a88c7914293eaf96e383925 refs/heads/backup/main-before-history-cleanup-2026-12-19
+0bcf92fffce6171c3be4929d5e534b853ec01c02 refs/heads/cleanup/translation-history
+ded8378e29124c5fcd720292c940e6ee9c677e94 refs/heads/fix/checklist-completion
+7d1a040d93ea85105797dafd0811b0849522e968 refs/heads/fix/mass-payment-and-remaining-checklist
+f9b3ca626e85b569551939595b318352827051b6 refs/heads/fix/reduce-white-improve-contrast
+557fe481134c96bfcfb151757d41bd31171e01cf refs/heads/main
+011c983bccc90ae6dda8f0bd671ba0984383ea4c refs/heads/move-login-image-to-landing
+4399be1985958823fd6533d786d0780ed8a8f18b refs/heads/refactor-parish-services
+0e560d78f4799a74ba6a178c5b7c50014be9c855 refs/heads/remove-marriage-booking
+92f95a209e01d64d63941f0fdd6cb61251554a7e refs/heads/remove-sms-notifications
+d8b496747de99608f18132a3fd8538fd9a2165a0 refs/heads/style/remove-hero-background-image
+011c983bccc90ae6dda8f0bd671ba0984383ea4c refs/pull/1/head
+4399be1985958823fd6533d786d0780ed8a8f18b refs/pull/2/head
+f9b3ca626e85b569551939595b318352827051b6 refs/pull/3/head
+d8b496747de99608f18132a3fd8538fd9a2165a0 refs/pull/4/head
+0e560d78f4799a74ba6a178c5b7c50014be9c855 refs/pull/5/head
+92f95a209e01d64d63941f0fdd6cb61251554a7e refs/pull/6/head
+ded8378e29124c5fcd720292c940e6ee9c677e94 refs/pull/7/head
+7d1a040d93ea85105797dafd0811b0849522e968 refs/pull/8/head

@@ -7,6 +7,7 @@ import ParishCalendar from './components/ParishCalendar.jsx';
 import { typeLabel, titleCase, KIND_LABEL, isOverdue, waitingDays } from './data/priest.js';
 import styles from './styles/Priest.module.css';
 import RevenueChart from '../../components/RevenueChart/RevenueChart.jsx';
+import CountUp from '../../components/CountUp.jsx';
 
 const QUICK = [
   { to: '/priest/approvals', icon: 'fa-solid fa-circle-check', label: 'Approve Requests' },
@@ -59,7 +60,7 @@ export default function PriestDashboardPage() {
             <div key={st.label} className={styles.stat}>
               <span className={styles.statIcon}><i className={st.icon} /></span>
               <small>{st.label}</small>
-              <b>{loading ? '—' : st.value ?? 0}</b>
+              <b>{loading ? '—' : <CountUp value={st.value ?? 0} />}</b>
               <Trend change={st.change} />
               <Link to={st.to} className={styles.statLink}>{st.cta} <i className="fa-solid fa-arrow-right" /></Link>
             </div>

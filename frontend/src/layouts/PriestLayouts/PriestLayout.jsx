@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { NavLink, Outlet, Link, useOutletContext } from 'react-router-dom';
+import { NavLink, Outlet, Link, useLocation, useOutletContext } from 'react-router-dom';
 import DialogHost from '../../pages/Staff/components/DialogHost.jsx';
 import { titleCase } from '../../pages/Priest/data/priest.js';
 // Same sidebar look as the staff portal.
@@ -19,6 +19,7 @@ const initials = (name) => String(name || 'Priest')
   .split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
 export default function PriestLayout() {
+  const { pathname } = useLocation();
   const auth = useOutletContext(); // { user } from ProtectedRoute
   const [user, setUser] = useState(auth?.user || null);
   const [pending, setPending] = useState(0);
@@ -55,7 +56,7 @@ export default function PriestLayout() {
 
         <nav className={styles.nav}>
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} onClick={close}
+            <NavLink key={n.to} to={n.to} end={n.end} onClick={close} data-label={n.label} aria-label={n.label}
               className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>
               <i className={n.icon} /> {n.label}
               {n.count && pending > 0 && <span className={styles.count}>{pending}</span>}
@@ -89,7 +90,7 @@ export default function PriestLayout() {
           </span>
         </header>
         <div className={styles.content}>
-          <Outlet context={{ user, setUser, pending, refreshCount }} />
+          <div key={pathname} className={styles.page}><Outlet context={{ user, setUser, pending, refreshCount }} /></div>
         </div>
       </div>
       <DialogHost />

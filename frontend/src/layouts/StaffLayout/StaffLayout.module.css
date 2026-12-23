@@ -622,3 +622,60 @@
     background: #fff;
   }
 }
+
+/* ===== V15 ===== */
+:global([data-theme='light']) .shell, :global([data-theme='dark']) .shell { --lime: #d9f25c; --indigo: #221a5e; }
+:global([data-theme='light']) .shell {
+  --navy-900: #17133a; --navy-800: #262150; --navy-700: #423d6b; --navy-600: #6a6690; --navy-500: #8d89ad;
+  --ivory-50: #f1f0f8; --ivory-100: #f5f4fb; --ivory-200: #e8e6f4; --ivory-300: #dcd9ee;
+  --gold-300: #b9b0f5; --gold-400: #7b6be8; --gold-500: #5a48d6; --gold-600: #4a38c2; --gold-700: #3a2aa8; --gold-800: #2c1f85;
+  --surface: #fff; --field: #fbfbff; --line: #e6e4f3; --accent: #221a5e; --accent-soft: rgba(90,72,214,.12);
+  --bg: #f1f0f8; --bg-alt: #f7f6fd; --card: #fff; --card-alt: #f3f2fc; --border: #e6e4f3; --border-hover: #a99cf0;
+  --row-line: #efeef8; --track: #e8e6f6; --icon-bg: #efecfd; --icon-border: #ddd7fa;
+  --text: #17133a; --text-2: #262150; --muted: #6a6690; --gold: #221a5e; --gold-bright: #4a38c2; --gold-line: #5a48d6; --on-gold: #fff;
+}
+:global([data-theme='dark']) .shell {
+  --gold-300: #d9d3ff; --gold-400: #a99cf5; --gold-500: #8b7bf0; --gold-600: #7563e0; --gold-700: #c4bbff; --gold-800: #ddd8ff;
+  --bg: #0e0c1d; --bg-alt: #13102a; --card: #191533; --card-alt: #201b40; --border: #2c2654; --border-hover: #6f60c8;
+  --row-line: #252047; --track: #2a2450; --icon-bg: #241e4a; --icon-border: #3a3270; --ivory-50: #0e0c1d; --ivory-100: #191533;
+  --gold: #d9f25c; --gold-bright: #d9f25c; --gold-line: #a99cf5; --on-gold: #17133a; --accent-soft: rgba(139,123,240,.18);
+}
+.shell { background: radial-gradient(60rem 34rem at 20% -10%, rgba(139,123,240,.34), transparent 70%),
+    radial-gradient(48rem 30rem at 105% 40%, rgba(217,242,92,.22), transparent 70%), var(--bg);
+  animation: reveal .9s cubic-bezier(.7,0,.2,1) backwards; }
+@keyframes reveal { from { clip-path: circle(0 at 2.75rem 2.75rem); } to { clip-path: circle(160% at 2.75rem 2.75rem); } }
+.side { background: var(--indigo); border: 0; }
+.brand strong { color: #fff; } .brand small { color: #b9b3e6; }
+.logo { background: transparent; color: #fff; box-shadow: none; font-size: 1.2rem; }
+.link { position: relative; color: #b9b3e6; border-radius: 999px; transition: background .25s, color .25s, transform .25s; }
+.link:hover { background: rgba(255,255,255,.1); color: #fff; border-color: transparent; }
+.active, .active:hover { background: #e7e3ff; color: var(--indigo); border-color: transparent; box-shadow: 0 0 18px rgba(185,176,245,.55); }
+.active i { color: var(--indigo); }
+.count, .active .count { background: var(--lime); color: #17133a; }
+.user { order: 3; background: rgba(255,255,255,.08); border: 0; }
+.user strong { color: #fff; } .user a { color: var(--lime); }
+.avatar { background: var(--lime); color: #17133a; border: 0; }
+.top { background: transparent; border-bottom: 0; backdrop-filter: blur(14px); }
+@media (min-width: 1024px) {
+  .side { inset: .75rem auto .75rem .75rem; width: 4.5rem; padding: .9rem .6rem; gap: .75rem; align-items: center; border-radius: 999px; }
+  .main { margin-left: 5.75rem; }
+  .brand { padding: 0; } .brand > span:last-child, .user > div > strong { display: none; }
+  .nav { gap: .15rem; align-items: center; }
+  .link { width: 2.4rem; height: 2.4rem; padding: 0; justify-content: center; font-size: 0; }
+  .link i { font-size: .95rem; }
+  .link::after { content: attr(data-label); position: absolute; left: calc(100% + .9rem); top: 50%; z-index: 5;
+    padding: .3rem .7rem; border-radius: 999px; background: var(--indigo); color: #fff; font-size: .72rem; font-weight: 600;
+    white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-.5rem, -50%); transition: .2s; }
+  .link:hover::after, .link:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+  .link:hover { transform: scale(1.1); }
+  .count { position: absolute; top: -.2rem; right: -.35rem; min-width: 1rem; font-size: .6rem; }
+  .user { flex-direction: column; gap: .4rem; padding: 0; background: none; }
+  .user a { font-size: 0; } .user a i { font-size: .95rem; }
+}
+.page > *:not([class*='overlay']) { animation: rise .55s cubic-bezier(.22,1,.36,1) backwards; }
+.page > :nth-child(2) { animation-delay: 80ms; }
+.page > :nth-child(3) { animation-delay: 160ms; }
+.page > :nth-child(n+4) { animation-delay: 240ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); filter: blur(6px); } }
+@media print { .shell { animation: none; } .main { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

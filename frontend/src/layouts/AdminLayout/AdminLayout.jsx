@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { NavLink, Outlet, Link, useOutletContext } from 'react-router-dom';
+import { NavLink, Outlet, Link, useLocation, useOutletContext } from 'react-router-dom';
 import DialogHost from '../../pages/Staff/components/DialogHost.jsx';
 import styles from '../StaffLayout/StaffLayout.module.css';
 import ThemeToggle from '../../components/ThemeToggle/ThemeToggle.jsx';
@@ -17,6 +17,7 @@ const NAV = [
 const initials = (name) => String(name || 'Admin').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
 export default function AdminLayout() {
+  const { pathname } = useLocation();
   const auth = useOutletContext();
   const [counts, setCounts] = useState({});
   const [open, setOpen] = useState(false);
@@ -50,7 +51,7 @@ export default function AdminLayout() {
 
         <nav className={styles.nav}>
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} onClick={close}
+            <NavLink key={n.to} to={n.to} end={n.end} onClick={close} data-label={n.label} aria-label={n.label}
               className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}>
               <i className={n.icon} /> {n.label}
               {n.badge && counts[n.badge] > 0 && <span className={styles.count}>{counts[n.badge]}</span>}
@@ -80,7 +81,7 @@ export default function AdminLayout() {
           <span className={styles.site}>{new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
         </header>
         <div className={styles.content}>
-          <Outlet context={{ user: auth?.user, refreshCount }} />
+          <div key={pathname} className={styles.page}><Outlet context={{ user: auth?.user, refreshCount }} /></div>
         </div>
       </div>
       <DialogHost />

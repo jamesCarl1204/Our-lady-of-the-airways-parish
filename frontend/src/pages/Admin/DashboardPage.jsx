@@ -8,6 +8,7 @@ import ApproveModal from './components/ApproveModal.jsx';
 import { call, nice, ROLE_LABEL } from './data/admin.js';
 import styles from '../Staff/styles/Staff.module.css';
 import RevenueChart from '../../components/RevenueChart/RevenueChart.jsx';
+import CountUp from '../../components/CountUp.jsx';
 
 export default function AdminDashboardPage() {
   const { user, refreshCount } = useOutletContext();
@@ -36,7 +37,7 @@ export default function AdminDashboardPage() {
 
   return (
     <>
-      <div className={styles.pageHead}>
+      <div className={`${styles.pageHead} ${styles.hero}`}>
         <div>
           <span className="eyebrow">Administration</span>
           <h1>Welcome, {user?.full_name || 'Admin'}</h1>
@@ -50,7 +51,7 @@ export default function AdminDashboardPage() {
         {stats.map((x) => (
           <Link key={x.label} to={x.to} className={styles.stat}>
             <span className={styles.statIcon}><i className={x.icon} /></span>
-            <div><b style={{ fontSize: typeof x.value === 'string' ? '1.35rem' : undefined }}>{loading ? '—' : x.value ?? 0}</b><span>{x.label}</span></div>
+            <div><b style={{ fontSize: typeof x.value === 'string' ? '1.35rem' : undefined }}>{loading ? '—' : <CountUp value={x.value ?? 0} />}</b><span>{x.label}</span></div>
           </Link>
         ))}
       </div>

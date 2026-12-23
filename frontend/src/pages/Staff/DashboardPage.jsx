@@ -4,6 +4,7 @@ import { useStaff } from './data/store.js';
 import { useApi } from './data/useApi.js';
 import { STATUS, CERT_LABELS, fmtDate, peso } from './data/mock.js';
 import styles from './styles/Dashboard.module.css';
+import CountUp from '../../components/CountUp.jsx';
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -56,7 +57,7 @@ export default function DashboardPage() {
         {stats.map((s) => (
           <div key={s.label} className={styles.stat}>
             <span className={`${styles.statIcon} ${s.tone}`}><i className={s.icon} /></span>
-            <div><small>{s.label}</small><b>{s.value}</b></div>
+            <div><small>{s.label}</small><b><CountUp value={s.value} /></b></div>
           </div>
         ))}
       </div>

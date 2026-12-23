@@ -291,3 +291,28 @@ a.stat:hover, .stat:hover { border-color: rgba(168, 85, 247, 0.3); }
 .table th { color: var(--muted); border-bottom: 1px solid var(--border); }
 .table td { border-bottom-color: var(--row-line); }
 .table tbody tr:hover { background: var(--card-alt); }
+
+/* ===== V15 ===== */
+.head { padding: 1.5rem 1.7rem; border: 0; border-radius: 1.25rem; background: #221a5e; }
+.head h1 { color: #fff; font-size: 1.7rem; } .head p { color: #c9c4f2; }
+.datePill, .bell { background: #d9f25c; color: #17133a; border: 0; } .datePill i { color: #17133a; }
+.stat, .panel { border-radius: 1.25rem; transition: transform .25s, box-shadow .25s; }
+.stat:hover { transform: translateY(-4px); box-shadow: 0 20px 36px -22px rgba(34,26,94,.55); }
+.action { border-radius: 999px; transition: transform .2s, background .2s; }
+.action:hover { transform: translateX(4px); }
+.stats > * { animation: rise .55s cubic-bezier(.22,1,.36,1) backwards; }
+.stats > :nth-child(2) { animation-delay: 70ms; }
+.stats > :nth-child(3) { animation-delay: 140ms; }
+.stats > :nth-child(4) { animation-delay: 210ms; }
+.stats > :nth-child(5) { animation-delay: 280ms; }
+.stats > :nth-child(6) { animation-delay: 350ms; }
+.stats > :nth-child(7) { animation-delay: 420ms; }
+.side > * { animation: rise .55s cubic-bezier(.22,1,.36,1) backwards; }
+.side > :nth-child(2) { animation-delay: 70ms; }
+.side > :nth-child(3) { animation-delay: 140ms; }
+.side > :nth-child(4) { animation-delay: 210ms; }
+.side > :nth-child(5) { animation-delay: 280ms; }
+.side > :nth-child(6) { animation-delay: 350ms; }
+.side > :nth-child(7) { animation-delay: 420ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
