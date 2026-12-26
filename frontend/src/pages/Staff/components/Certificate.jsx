@@ -1,7 +1,6 @@
 ﻿import { fmtLong } from '../data/mock.js';
 import logoImg from '../../../assets/birhen.jpg';
 import signatureImg from '../../../assets/signature.jpg';
-import { notify } from '../data/dialog.js';   // BAGO
 
 const PARISH = {
   name: 'Our Lady of the Airways Parish',
@@ -52,40 +51,7 @@ const dayOf = (d) => {
 };
 const joinList = (a) => (a.length < 2 ? a.join('') : a.length === 2 ? a.join(' and ') : `${a.slice(0, -1).join(', ')}, and ${a[a.length - 1]}`);
 
-function QrMock({ seed }) {
-  const N = 21;
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const cells = [];
-  const inFinder = (x, y) => (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    h = (h * 1103515245 + 12345) >>> 0;
-    if (!inFinder(x, y) && (h >> 16) % 2) cells.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />);
-  }
-  const finder = (ox, oy) => (
-    <g key={`${ox}-${oy}`}>
-      <rect x={ox} y={oy} width="7" height="7" /><rect x={ox + 1} y={oy + 1} width="5" height="5" fill="#fff" /><rect x={ox + 2} y={oy + 2} width="3" height="3" />
-    </g>
-  );
-  return (
-    <svg viewBox={`-1 -1 ${N + 2} ${N + 2}`} width="84" height="84" fill="#16263E" shapeRendering="crispEdges">
-      <rect x="-1" y="-1" width={N + 2} height={N + 2} fill="#fff" />
-      {cells}{finder(0, 0)}{finder(N - 7, 0)}{finder(0, N - 7)}
-    </svg>
-  );
-}
 
-export function printCertificate(node) {
-  if (!node) return;
-  const w = window.open('', '_blank', 'width=900,height=1100');
-  if (!w) return notify('Please allow pop-ups to print the certificate.', 'Pop-up blocked');
-  w.document.write(`<!doctype html><html><head><title>Certificate</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <style>body{margin:0;padding:24px}@page{margin:12mm}</style></head><body>${node.outerHTML}</body></html>`);
-  w.document.close();
-  w.focus();
-  setTimeout(() => w.print(), 700);
-}
 
 // ---- shared pieces ----
 function Header({ title }) {
@@ -111,7 +77,7 @@ function Footer({ issued, digital }) {
   return (
     <div style={S.foot}>
       <div>
-        {digital ? <QrMock seed={issued.verify_token || issued.certificate_no || 'x'} /> : <div style={S.seal}>Parish dry seal</div>}
+        <div style={S.seal}>{digital ? 'QR appears on the PDF' : 'Parish dry seal'}</div>
         {digital && (
           <div style={{ ...S.meta, marginTop: '6px' }}>
             No. {issued.certificate_no}<br />Scan to verify this certificate.

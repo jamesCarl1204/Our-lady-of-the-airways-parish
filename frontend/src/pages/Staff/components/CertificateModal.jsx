@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
+import Certificate from './Certificate.jsx';
 import Modal from './Modal.jsx';
 import EmailModal from './EmailModal.jsx';
-import Certificate, { printCertificate } from './Certificate.jsx';
 import { useStaff, actions, buildEmail } from '../data/store.js';
 import styles from '../styles/Staff.module.css';
 import { PARISH_PRIEST } from '../data/mock.js';
@@ -11,7 +11,6 @@ export default function CertificateModal({ id, onClose }) {
   const { requests, issued, records } = useStaff();
   const [signedBy, setSignedBy] = useState(PARISH_PRIEST);
   const [mailKind, setMailKind] = useState(null);
-  const certRef = useRef(null);
 
   const req = requests.find((r) => r.id === id);
   if (!req) return null;
@@ -41,12 +40,15 @@ export default function CertificateModal({ id, onClose }) {
     </>
   : <span className={styles.muted} style={{ fontSize: '0.8rem' }}>Available once the record is found.</span>
    ) : <>
-          <button type="button" className={styles.btnGhost} onClick={() => printCertificate(certRef.current)}><i className="fa-solid fa-print" /> Print / Save as PDF</button>
-          {iss.pdf_url && (
-            <a className={styles.btnGhost} href={iss.pdf_url} target="_blank" rel="noreferrer">
-              <i className="fa-solid fa-file-pdf" /> Download PDF
-            </a>
-          )}
+          {iss.pdf_url ? (
+  <a className={styles.btnGhost} href={iss.pdf_url} target="_blank" rel="noreferrer">
+    <i className="fa-solid fa-print" /> Open / Print PDF
+  </a>
+) : (
+  <button type="button" className={styles.btnGhost} onClick={() => actions.rebuildPdf(id)}>
+    <i className="fa-solid fa-rotate-right" /> Rebuild PDF
+  </button>
+)}
           {digital && (ready || req.status === 'sent') && (
             <button type="button" className={styles.btn} onClick={() => setMailKind('certificate')}>
               <i className="fa-solid fa-paper-plane" /> {req.status === 'sent' ? 'Resend by email' : 'Send by email'}
@@ -63,7 +65,7 @@ export default function CertificateModal({ id, onClose }) {
             <input className={styles.input} value={signedBy} onChange={(e) => setSignedBy(e.target.value)} />
           </label>
         )}
-        <Certificate innerRef={certRef} req={req} record={rec} issued={draft} />
+        <Certificate req={req} record={rec} issued={draft} />
       </Modal>
 
       {mailKind && <EmailModal mail={buildEmail(req, iss, mailKind)} onSend={send} onClose={() => setMailKind(null)} />}

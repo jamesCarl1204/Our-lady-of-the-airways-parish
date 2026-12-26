@@ -192,6 +192,7 @@ export const actions = {
   noRecord: (id) => act(id, 'no-record'),
   confirmNoRecord: (id) => act(id, 'confirm-no-record'),
   generate: (id, signedBy) => act(id, 'generate', { signed_by: signedBy }),
+ rebuildPdf: (id) => act(id, 'rebuild-pdf'),
   sendEmail: (id, kind, mail) => act(id, kind === 'certificate' ? 'send-email' : 'notify-pickup', { subject: mail.subject, body: mail.body }),
   release: async (id) => {
     const n = await ask('Name of the person who claimed the certificate (valid ID checked):', 'Release certificate');
