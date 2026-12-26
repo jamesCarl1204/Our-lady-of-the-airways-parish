@@ -178,6 +178,10 @@ const ACTIONS = {
         if (r.pay_method === 'pickup' && r.pay_id) await M.markPaymentVerified(c, r.pay_id, u);
     await move(c, r, 'released', u, `Released to ${claimedBy}.`);
   },
+
+  async 'rebuild-pdf'(c, r) {
+  need(await M.findIssued(c, r.id), 'Generate the certificate first.');
+},
 };
 
 export async function runAction(id, name, body, userId) {
