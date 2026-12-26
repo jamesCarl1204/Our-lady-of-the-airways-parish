@@ -80,8 +80,5 @@ export async function insertFile(c, f) {
   return r.insertId;
 }
 
-export const setIssuedPdf = (c, requestId, fileId) =>
-  c.query('UPDATE issued_certificates SET pdf_file_id = ? WHERE request_id = ? AND revoked_at IS NULL', [fileId, requestId]);
-
 export const setClaimed = (c, id, name) =>
   c.query('UPDATE certificate_requests SET claimed_by_name = ?, claimed_at = NOW() WHERE id = ?', [name, id]);

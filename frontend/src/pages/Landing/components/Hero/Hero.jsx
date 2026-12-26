@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import styles from './Hero.module.css';
-import bg from '../../../../assets/background.png';
 
 export default function Hero() {
   return (
@@ -37,7 +36,6 @@ export default function Hero() {
           <a href="#about" className={styles.secondary}>Learn More</a>
         </div>
       </div>
-<img className={styles.mobileArt} src={bg} alt="" />
       <div className={styles.quickLinks}>
         <a href="#services" className={styles.quickLink}>
           <i className="fa-solid fa-calendar-check" />

@@ -292,7 +292,7 @@ export default function FuneralRequest({ service }) {
           <a className={base.primary} href={`/api/requests/funeral/${done.reference_no}/form.pdf?t=${done.token}`} target="_blank" rel="noreferrer">
             <i className="fa-solid fa-file-pdf" />&nbsp; Download printable {cfg.formName} (PDF)
           </a>
-          <p className={base.remind} style={{ background: '#fef3c7', padding: '0.75rem 1rem', borderRadius: '0.6rem', textAlign: 'left' }}>
+          <p style={{ background: '#fef3c7', padding: '0.75rem 1rem', borderRadius: '0.6rem', textAlign: 'left' }}>
             <b>Next steps:</b> Print the form and submit it personally to the Parish Office.
             {burial && ' Bring the ORIGINAL Death Certificate for verification only. It will be returned to you; the parish keeps a photocopy.'}
           </p>

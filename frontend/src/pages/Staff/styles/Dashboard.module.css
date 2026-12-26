@@ -212,7 +212,7 @@
 .payGrid small { text-transform: none; letter-spacing: 0; font-size: 0.74rem; }
 
 /* ===== Premium look ===== */
-.stat, .card, .tableWrap, .stepper, .strip {
+.stat, .tableWrap {
   background: linear-gradient(180deg, #17151f 0%, #131119 100%);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 1rem;
@@ -228,26 +228,26 @@ a.stat:hover, .stat:hover { border-color: rgba(168, 85, 247, 0.3); }
   box-shadow: 0 0 14px rgba(168, 85, 247, 0.15);
 }
 .stat b { font-size: 1.5rem; }
-.card { padding: 1.1rem; }
-.card h2 { font-size: 1rem; }
+
+
 .table th { font-size: 0.74rem; background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .table td { border-bottom-color: rgba(255, 255, 255, 0.06); }
 .table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
-.tabs { background: rgba(255, 255, 255, 0.03); }
-.tab.on { box-shadow: 0 0 16px rgba(168, 85, 247, 0.4); }
-.btn { background: linear-gradient(90deg, #6d28d9, #9333ea 55%, #a855f7); box-shadow: 0 0 16px rgba(168, 85, 247, 0.35); }
+
+
+
 
 /* ================= GOLD PREMIUM (paste at the very end) ================= */
-.stat, .card, .tableWrap, .stepper, .strip, .mini, .fileRow, .mail pre {
+.stat, .tableWrap {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 0.875rem;
   box-shadow: none;
 }
-.card:hover, .stat:hover, a.stat:hover { border-color: var(--border-hover); }
-.modal { background: var(--card); border: 1px solid var(--border); }
-.modalBody { background: var(--bg-alt); }
-.overlay { background: rgba(0, 0, 0, 0.75); }
+.stat:hover, a.stat:hover { border-color: var(--border-hover); }
+
+
+
 
 /* KPI icon */
 .statIcon {
@@ -257,35 +257,27 @@ a.stat:hover, .stat:hover { border-color: rgba(168, 85, 247, 0.3); }
 .stat b { color: var(--text); font-weight: 700; }
 
 /* inputs */
-.input:focus, .select:focus, .rejectBox textarea:focus {
-  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-}
+
 
 /* tabs */
-.tabs { background: var(--bg-alt); border: 1px solid var(--border); }
-.tab.on {
-  color: var(--on-gold); font-weight: 700; background: var(--gold);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
-}
+
+
 
 /* buttons */
-.btn {
-  color: var(--on-gold); font-weight: 700; background: var(--gold);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
-}
-.btn:hover { filter: brightness(1.08); }
-.btnGhost { color: var(--text-2); border-color: var(--border); }
-.btnGhost:hover { color: var(--gold-bright); background: rgba(212, 175, 55, 0.12); border-color: var(--border-hover); }
+
+
+
+
 
 /* stepper */
-.stepper .cur b { color: var(--on-gold); background: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2); }
-.stepper .done b { color: var(--gold-bright); background: rgba(212, 175, 55, 0.12); }
+
+
 
 /* bars + timeline */
-.track { background: var(--track); }
-.fill { background: var(--gold); box-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
-.timeline li::before { background: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
-.timeline li::after { background: var(--border); }
+
+
+
+
 
 /* tables */
 .table th { color: var(--muted); border-bottom: 1px solid var(--border); }

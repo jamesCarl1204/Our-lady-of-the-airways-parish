@@ -94,9 +94,7 @@ export const MASS_TYPES = [
 export let MASS_TIMES = ['6:15 AM', '12:00 PM', '5:00 PM'];
 export const MASS_OFFERING_NOTE = 'The offering amount is set by the parish.';
 
-// ---- Marriage Booking (per parish info; confirm times with the parish) ----
 
-// TODO: real wedding time slots from the parish. Placeholders only.
 
 
 // ---- Burial & Mortuary Services ----
